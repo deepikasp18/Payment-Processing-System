@@ -1,0 +1,8 @@
+# VSCODE IDE
+.vscode/
+
+# Maven
+*/target/
+
+# Properties files
+application-*.properties
