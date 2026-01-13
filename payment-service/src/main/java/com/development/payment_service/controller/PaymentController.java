@@ -1,6 +1,7 @@
 package com.development.payment_service.controller;
 
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.development.payment_service.dto.PaymentRequest;
@@ -22,12 +23,7 @@ public class PaymentController {
             return "Duplicate transaction detected.";
         }
 
-        boolean success = paymentService.processPayment(
-            paymentRequest.getUserId(),
-            paymentRequest.getAmount(),
-            paymentRequest.getCurrency(),
-            paymentRequest.getPaymentMethod()
-        );
+        boolean success = paymentService.processPayment(paymentRequest);
 
         return success ? "Payment processed successfully." : "Payment processing failed.";
     }
